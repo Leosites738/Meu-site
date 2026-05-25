@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desburocratiza - Traduzindo documentos para você</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 50%, #ec4899 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .typing-animation::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-card {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold gradient-text">Desburocratiza</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-6">
+                <a href="#como-funciona" class="text-gray-600 hover:text-primary-600 transition">Como funciona</a>
+                <a href="#exemplos" class="text-gray-600 hover:text-primary-600 transition">Exemplos</a>
+                <a href="#tipos" class="text-gray-600 hover:text-primary-600 transition">Tipos de documentos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-6">
+                Traduza <span class="gradient-text">burocracia</span> em<br>linguagem humana
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                Cole qualquer texto complicado e receba uma explicação clara do que significa, o que você precisa fazer e quais são os riscos.
+            </p>
+            
+            <!-- Document Type Tags -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12">
+                <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">📄 Contratos</span>
+                <span class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">🔒 Políticas de Privacidade</span>
+                <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-medium">🏛️ Documentos do Governo</span>
+                <span class="px-4 py-2 bg-yellow-100 text-yellow-700 rounded-full text-sm font-medium">🏦 Termos de Banco</span>
+                <span class="px-4 py-2 bg-red-100 text-red-700 rounded-full text-sm font-medium">📋 Editais</span>
+                <span class="px-4 py-2 bg-pink-100 text-pink-700 rounded-full text-sm font-medium">💰 Contas</span>
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full text-sm font-medium">🏥 Laudos</span>
+                <span class="px-4 py-2 bg-orange-100 text-orange-700 rounded-full text-sm font-medium">🚗 Multas</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Input Section -->
+    <section class="px-4 pb-16">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-900">Cole seu documento aqui</h2>
+                </div>
+                
+                <textarea 
+                    id="documentInput" 
+                    class="w-full h-48 p-4 border-2 border-gray-200 rounded-2xl text-gray-700 resize-none transition-all duration-300 hover:border-primary-300 focus:border-primary-500"
+                    placeholder="Cole aqui o texto do contrato, documento do governo, política de privacidade, termo de banco, edital, conta, laudo, multa ou qualquer outro documento que você não entendeu..."></textarea>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-between mt-6 gap-4">
+                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        <span>Seus dados são processados de forma segura e privada</span>
+                    </div>
+                    <button 
+                        id="analyzeBtn"
+                        onclick="analyzeDocument()"
+                        class="gradient-bg text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        Traduzir Documento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="px-4 pb-16 hidden">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 fade-in">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Análise Completa</h2>
+                </div>
+                
+                <div id="resultsContent" class="space-y-6">
+                    <!-- Results will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading State -->
+    <section id="loadingSection" class="px-4 pb-16 hidden">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl p-8 text-center">
+                <div class="w-16 h-16 mx-auto mb-6 gradient-bg rounded-full flex items-center justify-center pulse-animation">
+                    <svg class="w-8 h-8 text-white animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Analisando seu documento<span class="loading-dots"></span></h3>
+                <p class="text-gray-600">Estamos traduzindo a burocracia para você</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section id="como-funciona" class="py-16 px-4 bg-gradient-to-b from-white to-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">Como funciona?</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">Em três passos simples, transformamos qualquer documento confuso em informação clara</p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-2xl p-8 shadow-lg text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-blue-100 rounded-2xl flex items-center justify-center">
+                        <span class="text-3xl">📋</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">1. Cole o documento</h3>
+                    <p class="text-gray-600">Copie e cole qualquer texto burocrático que você recebeu</p>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-8 shadow-lg text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-purple-100 rounded-2xl flex items-center justify-center">
+                        <span class="text-3xl">🤖</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">2. Análise inteligente</h3>
+                    <p class="text-gray-600">Nossa tecnologia identifica os pontos importantes do texto</p>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-8 shadow-lg text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-green-100 rounded-2xl flex items-center justify-center">
+                        <span class="text-3xl">✨</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">3. Receba a tradução</h3>
+                    <p class="text-gray-600">Entenda o que significa, o que fazer e quais são os riscos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section id="exemplos" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">Exemplos de tradução</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">Veja como transformamos documentos confusos em informações claras</p>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Example 1 -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="bg-red-50 p-6 border-b border-red-100">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-medium">ANTES</span>
+                            <span class="text-sm text-gray-500">Documento original</span>
+                        </div>
+                        <p class="text-gray-700 italic">"Sua solicitação foi indeferida nos termos do artigo 37, inciso II, da Lei nº 8.112/90, c/c o disposto no artigo 5º, § 2º, do Decreto nº 6.944/2009, não cabendo recurso em sede administrativa."</p>
+                    </div>
+                    <div class="bg-green-50 p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">DEPOIS</span>
+                            <span class="text-sm text-gray-500">Tradução clara</span>
+                        </div>
+                        <p class="text-gray-700 font-medium">"Eles recusaram seu pedido porque você não cumpriu algum requisito do concurso. Mas calma: você ainda pode recorrer na Justiça (não mais no órgão público). Procure um advogado em até 5 anos."</p>
+                    </div>
+                </div>
+                
+                <!-- Example 2 -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="bg-red-50 p-6 border-b border-red-100">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-medium">ANTES</span>
+                            <span class="text-sm text-gray-500">Termo de banco</span>
+                        </div>
+                        <p class="text-gray-700 italic">"O IOF será calculado à taxa de 0,38% sobre o valor de cada operação, acrescido de 0,0082% ao dia, incidente sobre o saldo devedor, conforme Decreto nº 6.306/07."</p>
+                    </div>
+                    <div class="bg-green-50 p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">DEPOIS</span>
+                            <span class="text-sm text-gray-500">Tradução clara</span>
+                        </div>
+                        <p class="text-gray-700 font-medium">"Você vai pagar um imposto de 0,38% toda vez que usar o crédito, mais um pouquinho por dia enquanto não pagar. Em um empréstimo de R$1.000 por 30 dias, isso dá uns R$6,26 de imposto."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Document Types Section -->
+    <section id="tipos" class="py-16 px-4 bg-gray-100">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">Tipos de documentos que traduzimos</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">Qualquer texto burocrático pode ser simplificado</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="card-hover bg-white rounded-xl p-6 text-center shadow-md">
+                    <span class="text-4xl mb-3 block">📄</span>
+                    <h3 class="font-semibold text-gray-900">Contratos</h3>
+                    <p class="text-sm text-gray-500 mt-1">Aluguel, trabalho, serviços</p>
+                </div>
+                <div class="card-hover bg-white rounded-xl p-6 text-center shadow-md">
+                    <span class="text-4xl mb-3 block">🔒</span>
+                    <h3 class="font-semibold text-gray-900">Privacidade</h3>
+                    <p class="text-sm text-gray-500 mt-1">Termos de uso e LGPD</p>
+                </div>
+                <div class="card-hover bg-white rounded-xl p-6 text-center shadow-md">
+                    <span class="text-4xl mb-3 block">🏛️</span>
+                    <h3 class="font-semibold text-gray-900">Governo</h3>
+                    <p class="text-sm text-gray-500 mt-1">INSS, Receita, prefeitura</p>
+                </div>
+                <div class="card-hover bg-white rounded-xl p-6 text-center shadow-md">
+                    <span class="text-4xl mb-3 block">🏦</span>
+                    <h3 class="font-semibold text-gray-900">Bancos</h3>
+                    <p class="text-sm text-gray-500 mt-1">Empréstimos, cartões</p>
+                </div>
+                <div class="card-hover bg-white rounded-xl p-6 text-center shadow-md">
+                    <span class="text-4xl mb-3 block">📋</span>
+                    <h3 class="font-semibold text-gray-900">Editais</h3>
+                    <p class="text-sm text-gray-500 mt-1">Concursos, licitações</p>
+                </div>
+                <div class="card-hover bg-white rounded-xl p-6 text-center shadow-md">
+                    <span class="text-4xl mb-3 block">💰</span>
+                    <h3 class="font-semibold text-gray-900">Contas</h3>
+                    <p class="text-sm text-gray-500 mt-1">Luz, água, telefone</p>
+                </div>
+                <div class="card-hover bg-white rounded-xl p-6 text-center shadow-md">
+                    <span class="text-4xl mb-3 block">🏥</span>
+                    <h3 class="font-semibold text-gray-900">Laudos</h3>
+                    <p class="text-sm text-gray-500 mt-1">Médicos, técnicos</p>
+                </div>
+                <div class="card-hover bg-white rounded-xl p-6 text-center shadow-md">
+                    <span class="text-4xl mb-3 block">🚗</span>
+                    <h3 class="font-semibold text-gray-900">Multas</h3>
+                    <p class="text-sm text-gray-500 mt-1">Trânsito, fiscais</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="gradient-bg rounded-3xl p-8 md:p-12 text-center text-white">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Chega de confusão!</h2>
+                <p class="text-lg md:text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+                    Não deixe a burocracia te impedir de entender seus direitos. Cole seu documento agora e receba uma explicação clara.
+                </p>
+                <a href="#" onclick="document.getElementById('documentInput').focus(); window.scrollTo({top: 0, behavior: 'smooth'}); return false;" 
+                   class="inline-flex items-center gap-2 bg-white text-primary-600 px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                    </svg>
+                    Traduzir meu documento
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-white">Desburocratiza</span>
+                </div>
+                <p class="text-sm text-center md:text-right">
+                    © 2024 Desburocratiza. Traduzindo burocracia em linguagem humana.<br>
+                    <span class="text-xs">Este serviço não substitui orientação jurídica profissional.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simulated document analysis
+        const documentAnalyses = {
+            indeferido: {
+                meaning: "O órgão público RECUSOU seu pedido. Isso significa que eles analisaram sua solicitação e decidiram que você não tem direito ou não cumpriu algum requisito.",
+                action: "Você pode: 1) Verificar qual requisito não foi cumprido; 2) Recorrer na Justiça (ação judicial); 3) Fazer um novo pedido corrigindo o problema.",
+                risks: "Se não fizer nada, você perde o direito de recorrer após o prazo. Geralmente são 5 anos para ações judiciais contra o governo.",
+                deadline: "Prazo para recurso judicial: até 5 anos (prescrição). Mas quanto antes, melhor!",
+                scam: false,
+                scamAnalysis: "Este é um documento oficial legítimo. Documentos de indeferimento do governo são comuns e seguem esse padrão."
+            },
+            iof: {
+                meaning: "O banco vai cobrar um IMPOSTO (IOF) sobre seu empréstimo ou uso do cartão. É obrigatório por lei, não é uma escolha do banco.",
+                action: "Não há como evitar o IOF, mas você pode: 1) Calcular quanto vai pagar antes de contratar; 2) Comparar com outras opções de crédito; 3) Pagar mais rápido para reduzir o IOF diário.",
+                risks: "O IOF aumenta o custo real do empréstimo. Um empréstimo que parece ter juros de 2% ao mês pode custar 2,5% com o IOF incluído.",
+                deadline: "O IOF é cobrado automaticamente. Não há prazo para você, mas saiba que ele incide desde o primeiro dia.",
+                scam: false,
+                scamAnalysis: "Cobrança de IOF é legal e obrigatória. Todos os bancos cobram, está na lei."
+            },
+            multa: {
+                meaning: "Você recebeu uma MULTA de trânsito. Alguém registrou que seu veículo cometeu uma infração.",
+                action: "Você pode: 1) Pagar a multa (geralmente tem desconto se pagar rápido); 2) Apresentar defesa se não foi você ou se houver erro; 3) Indicar o condutor real se não era você dirigindo.",
+                risks: "Se não pagar ou recorrer: 1) A multa vai para a dívida ativa; 2) Pode ter o carro apreendido; 3) Pode perder a CNH por pontos.",
+                deadline: "Você tem 30 dias para indicar condutor e 30 dias para defesa prévia. Fique atento às datas no documento!",
+                scam: false,
+                scamAnalysis: "Multas legítimas sempre vêm pelos Correios ou pelo sistema do Detran. Desconfie de multas por WhatsApp ou e-mail com links."
+            },
+            contrato: {
+                meaning: "Este é um CONTRATO que estabelece regras entre você e outra parte. Ao assinar, você se compromete a cumprir tudo que está escrito.",
+                action: "Antes de assinar: 1) Leia TUDO, especialmente letras pequenas; 2) Pergunte sobre multas e rescisão; 3) Guarde uma cópia assinada; 4) Se não entender algo, pergunte ou consulte um advogado.",
+                risks: "Ao assinar um contrato você pode: 1) Ter que pagar multas se desistir; 2) Perder direitos se não cumprir prazos; 3) Ser processado se não cumprir o combinado.",
+                deadline: "Verifique: data de início, duração, prazos de pagamento e condições de cancelamento.",
+                scam: false,
+                scamAnalysis: "Contratos em si são normais. Desconfie se: pedirem pagamento antecipado para liberar algo, prometerem ganhos muito altos, ou pressionarem para assinar rápido."
+            },
+            golpe: {
+                meaning: "⚠️ ATENÇÃO: Este documento tem características de GOLPE ou FRAUDE!",
+                action: "NÃO faça nenhum pagamento! NÃO clique em links! NÃO forneça dados pessoais! Denuncie na delegacia e no Procon.",
+                risks: "Se você cair neste golpe pode: perder dinheiro, ter dados roubados, ter nome usado em fraudes.",
+                deadline: "Não há prazo real. Golpistas criam urgência falsa para você agir sem pensar.",
+                scam: true,
+                scamAnalysis: "🚨 ALERTA DE GOLPE! Identificamos sinais de fraude: promessas irreais, urgência forçada, pedido de pagamento por PIX/boleto, erros de português, links suspeitos."
+            },
+            generico: {
+                meaning: "Este documento contém informações oficiais ou formais que precisam de atenção.",
+                action: "Recomendamos: 1) Ler com calma todo o documento; 2) Anotar datas e prazos importantes; 3) Buscar ajuda profissional se necessário (advogado, contador, etc).",
+                risks: "Ignorar documentos oficiais pode resultar em perda de prazos, multas ou perda de direitos.",
+                deadline: "Verifique se há datas mencionadas no documento e anote todas em um calendário.",
+                scam: false,
+                scamAnalysis: "Não identificamos sinais claros de golpe, mas sempre desconfie de pressão para agir rápido ou pedidos de dados pessoais por canais não oficiais."
+            }
+        };
+
+        function detectDocumentType(text) {
+            const lowerText = text.toLowerCase();
+            
+            // Check for scam indicators
+            const scamIndicators = [
+                'parabéns você foi selecionado',
+                'você ganhou',
+                'prêmio',
+                'clique aqui para resgatar',
+                'deposite para liberar',
+                'urgente responda agora',
+                'sua conta será bloqueada',
+                'envie pix',
+                'oportunidade única',
+                'ganhe dinheiro fácil',
+                'trabalhe de casa e ganhe',
+                'renda extra garantida'
+            ];
+            
+            for (const indicator of scamIndicators) {
+                if (lowerText.includes(indicator)) {
+                    return 'golpe';
+                }
+            }
+            
+            // Check for document types
+            if (lowerText.includes('indeferid') || lowerText.includes('negad') || lowerText.includes('não foi aprovad')) {
+                return 'indeferido';
+            }
+            if (lowerText.includes('iof') || lowerText.includes('taxa de juros') || lowerText.includes('cet ') || lowerText.includes('custo efetivo')) {
+                return 'iof';
+            }
+            if (lowerText.includes('multa') || lowerText.includes('infração') || lowerText.includes('auto de infração') || lowerText.includes('detran')) {
+                return 'multa';
+            }
+            if (lowerText.includes('contrat') || lowerText.includes('cláusula') || lowerText.includes('partes acordam') || lowerText.includes('termo de')) {
+                return 'contrato';
+            }
+            
+            return 'generico';
+        }
+
+        function analyzeDocument() {
+            const input = document.getElementById('documentInput').value.trim();
+            const resultsSection = document.getElementById('resultsSection');
+            const loadingSection = document.getElementById('loadingSection');
+            const resultsContent = document.getElementById('resultsContent');
+            
+            if (!input) {
+                alert('Por favor, cole um documento para analisar.');
+                return;
+            }
+            
+            // Show loading
+            resultsSection.classList.add('hidden');
+            loadingSection.classList.remove('hidden');
+            
+            // Simulate API delay
+            setTimeout(() => {
+                const docType = detectDocumentType(input);
+                const analysis = documentAnalyses[docType];
+                
+                // Build results HTML
+                let resultsHTML = '';
+                
+                // Scam alert if detected
+                if (analysis.scam) {
+                    resultsHTML += `
+                        <div class="result-card bg-red-50 border-2 border-red-200 rounded-2xl p-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <span class="text-2xl">🚨</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-red-700 mb-2">ALERTA DE GOLPE!</h3>
+                                    <p class="text-red-600">${analysis.scamAnalysis}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    resultsHTML += `
+                        <div class="result-card bg-green-50 border border-green-200 rounded-2xl p-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <span class="text-2xl">✅</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-green-700 mb-2">Verificação de Segurança</h3>
+                                    <p class="text-green-600">${analysis.scamAnalysis}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // What it means
+                resultsHTML += `
+                    <div class="result-card bg-blue-50 border border-blue-200 rounded-2xl p-6" style="animation-delay: 0.1s">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl">💡</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-blue-700 mb-2">O que isso significa?</h3>
+                                <p class="text-gray-700">${analysis.meaning}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // What to do
+                resultsHTML += `
+                    <div class="result-card bg-purple-50 border border-purple-200 rounded-2xl p-6" style="animation-delay: 0.2s">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl">📝</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-purple-700 mb-2">O que você precisa fazer?</h3>
+                                <p class="text-gray-700">${analysis.action}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Risks
+                resultsHTML += `
+                    <div class="result-card bg-orange-50 border border-orange-200 rounded-2xl p-6" style="animation-delay: 0.3s">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl">⚠️</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-orange-700 mb-2">Riscos se você não agir</h3>
+                                <p class="text-gray-700">${analysis.risks}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Deadline
+                resultsHTML += `
+                    <div class="result-card bg-pink-50 border border-pink-200 rounded-2xl p-6" style="animation-delay: 0.4s">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl">📅</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-pink-700 mb-2">Prazos importantes</h3>
+                                <p class="text-gray-700">${analysis.deadline}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Disclaimer
+                resultsHTML += `
+                    <div class="mt-8 p-4 bg-gray-100 rounded-xl text-center">
+                        <p class="text-sm text-gray-500">
+                            <strong>Aviso:</strong> Esta análise é apenas informativa e não substitui orientação jurídica profissional. 
+                            Em caso de dúvidas, consulte um advogado.
+                        </p>
+                    </div>
+                `;
+                
+                // New analysis button
+                resultsHTML += `
+                    <div class="text-center mt-6">
+                        <button onclick="newAnalysis()" class="inline-flex items-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-xl font-medium transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            Analisar outro documento
+                        </button>
+                    </div>
+                `;
+                
+                resultsContent.innerHTML = resultsHTML;
+                
+                // Hide loading, show results
+                loadingSection.classList.add('hidden');
+                resultsSection.classList.remove('hidden');
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+            }, 2000);
+        }
+        
+        function newAnalysis() {
+            document.getElementById('documentInput').value = '';
+            document.getElementById('resultsSection').classList.add('hidden');
+            document.getElementById('documentInput').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
